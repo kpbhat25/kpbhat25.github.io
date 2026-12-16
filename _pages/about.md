@@ -1,27 +1,14 @@
 ---
 layout: about
-title: about
+title: home
 permalink: /
-subtitle: Research Engineer  
-profile:
-  align: right
-  image: prof_pic1.jpg
-  image_circular: false
-
-news: true
-latest_posts: true
+subtitle: I build thoughtful AI systems for real-world engineering problems.
 selected_papers: true
 social: true
 ---
 
-I am a **Research Engineer** at [Collins Aerospace](https://www.collinsaerospace.com/), working in the **Applied Research & Technology (ART)** team. My current work is at the forefront of **Generative AI** and **Large Language Models (LLMs)** to solve complex aerospace engineering challenges.
+I’m a **Research Engineer** at [Collins Aerospace](https://www.collinsaerospace.com/), where I explore how **Generative AI** and **Large Language Models (LLMs)** can help solve complex aerospace engineering challenges.
 
-I completed my **MS (by Research) in Electrical Engineering** at [IIT Madras](https://www.iitm.ac.in/), where I worked at the [Sudha Gopalakrishnan Brain Centre (SGBC)](https://iitm.humanbrain.in/index.html) on **image processing**, specifically **image registration** and **segmentation**, under ***[Prof. Mohanasankar Sivaprakasam](https://www.ee.iitm.ac.in/mohan/)*** and ***[Keerthi Ram](https://scholar.google.com/citations?user=IUk8C0MAAAAJ&hl=en)***.
+Before that, I completed an **MS by Research in Electrical Engineering** at [IIT Madras](https://www.iitm.ac.in/), working with the [Sudha Gopalakrishnan Brain Centre](https://iitm.humanbrain.in/index.html) on medical image registration, segmentation, and 3D brain imaging. I also hold a bachelor’s degree in Electrical & Electronics Engineering from [B.M.S. College of Engineering](https://www.bmsce.ac.in/).
 
-I hold a **Bachelor’s degree in Electrical & Electronics Engineering** from [B.M.S. College of Engineering](https://www.bmsce.ac.in/).
-
----
-
-> I contributed to **[DHARANI](https://iitm.humanbrain.in/index.html)**, a project creating a high-resolution 3D developing human-brain atlas at the **IITM Brain Centre**.
-
----
+One project I’m proud to have contributed to is **[DHARANI](https://iitm.humanbrain.in/index.html)**, a high-resolution 3D atlas of the developing human brain.

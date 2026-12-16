@@ -2,75 +2,68 @@
 layout: default
 ---
 
-<!-- about.html -->
-      <div class="post">
-        <header class="post-header">
-          <h1 class="post-title">
-           {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
-          </h1>
-          <p class="desc">{{ page.subtitle }}</p>
-        </header>
+<main class="post home-page">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero-copy">
+      <p class="home-eyebrow">Research Engineer <span aria-hidden="true">·</span> Generative AI <span aria-hidden="true">·</span> Biomedical imaging</p>
+      <h1 id="home-title">
+        {% if site.title == "blank" -%}
+          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}
+        {%- else -%}
+          {{ site.title }}
+        {%- endif %}
+      </h1>
+      <p class="home-lede">{{ page.subtitle }}</p>
+      <div class="home-actions">
+        <a class="home-button home-button-primary" href="{{ '/publications/' | relative_url }}">Explore my research <span aria-hidden="true">&rarr;</span></a>
+        <a class="home-button home-button-secondary" href="{{ '/blog/' | relative_url }}">Read my writing</a>
+      </div>
+    </div>
+    <img class="home-illustration" src="{{ '/assets/img/research-illustration.svg' | relative_url }}" alt="Abstract illustration of connected ideas, research, and engineering">
+  </section>
 
-        <article>
-          {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-            {%- if page.profile.image %}
-              {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
+  <section class="home-about" aria-labelledby="about-title">
+    <h2 id="about-title">A little about my work</h2>
+    <div class="home-bio">{{ content }}</div>
+  </section>
 
-              {% if page.profile.image_circular %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-              {% else %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-              {% endif %}
-
-              {% include figure.html
-              path=profile_image_path
-              class=profile_image_class
-              alt=page.profile.image -%}
-            {% endif -%}
-            {%- if page.profile.address %}
-            <div class="address">
-              {{ page.profile.address }}
-            </div>
-            {%- endif %}
-          </div>
-          {%- endif %}
-
-          <div class="clearfix">
-            {{ content }}
-          </div>
-
-          <!-- News -->
-          {% if page.news and site.announcements.enabled -%}
-            <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">news</a></h2>
-            {%- include news.html limit=true %}
-          {%- endif %}
-
-          <!-- Latest posts
-          {% if page.latest_posts -%}
-            <h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit;">latest posts</a></h2>
-            {%- include latest_posts.html %}
-          {%- endif %}
-
-          <!-- Selected papers -->
-          <!-- {% if page.selected_papers -%}
-            <h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit;">selected publications</a></h2>
-            {%- include selected_papers.html %}
-          {%- endif %} --> -->
-
-          <!-- Social -->
-          {%- if page.social %}
-            <div class="social">
-              <div class="contact-icons">
-                {% include social.html %}
-              </div>
-
-              <div class="contact-note">
-                {{ site.contact_note }}
-              </div>
-
-            </div>
-          {%- endif %}
+  <section class="home-section" aria-labelledby="writing-title">
+    <div class="home-section-heading">
+      <div>
+        <p class="home-eyebrow">Notes from the workbench</p>
+        <h2 id="writing-title">Recent writing</h2>
+      </div>
+      <a class="home-section-link" href="{{ '/blog/' | relative_url }}">All writing <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="home-writing-grid">
+      {% for post in site.posts limit: 3 %}
+        <article class="home-writing-card">
+          <p class="writing-date">{{ post.date | date: "%b %-d, %Y" }}</p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p>{{ post.excerpt | markdownify | strip_html | strip_newlines | truncatewords: 22 }}</p>
+          <a class="writing-read-more" href="{{ post.url | relative_url }}">Read article <span aria-hidden="true">&rarr;</span></a>
         </article>
+      {% endfor %}
+    </div>
+  </section>
 
-</div>
+  {% if page.selected_papers %}
+    <section class="home-section home-research" aria-labelledby="research-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-eyebrow">Selected publications</p>
+          <h2 id="research-title">Research</h2>
+        </div>
+        <a class="home-section-link" href="{{ '/publications/' | relative_url }}">All research <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      {% include selected_papers.html %}
+    </section>
+  {% endif %}
+
+  {% if page.social %}
+    <section class="home-contact" aria-label="Contact and social links">
+      <div class="contact-icons">{% include social.html %}</div>
+      <p>{{ site.contact_note }}</p>
+    </section>
+  {% endif %}
+</main>
