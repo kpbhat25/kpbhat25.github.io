@@ -4,66 +4,25 @@ layout: default
 
 <main class="post home-page">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-hero-copy">
-      <p class="home-eyebrow">Research Engineer <span aria-hidden="true">·</span> Generative AI <span aria-hidden="true">·</span> Biomedical imaging</p>
+    <img class="home-portrait" src="{{ '/assets/img/koushik_img.png' | relative_url }}" alt="Illustrated portrait of Koushik Bhat">
+    <div class="home-copy">
+      <p class="home-eyebrow">Research Engineer <span aria-hidden="true">/</span> Generative AI</p>
       <h1 id="home-title">
         {% if site.title == "blank" -%}
-          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}
+          {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
         {%- else -%}
           {{ site.title }}
         {%- endif %}
       </h1>
       <p class="home-lede">{{ page.subtitle }}</p>
-      <div class="home-actions">
-        <a class="home-button home-button-primary" href="{{ '/publications/' | relative_url }}">Explore my research <span aria-hidden="true">&rarr;</span></a>
-        <a class="home-button home-button-secondary" href="{{ '/blog/' | relative_url }}">Read my writing</a>
-      </div>
-    </div>
-    <img class="home-illustration" src="{{ '/assets/img/research-illustration.svg' | relative_url }}" alt="Abstract illustration of connected ideas, research, and engineering">
-  </section>
-
-  <section class="home-about" aria-labelledby="about-title">
-    <h2 id="about-title">A little about my work</h2>
-    <div class="home-bio">{{ content }}</div>
-  </section>
-
-  <section class="home-section" aria-labelledby="writing-title">
-    <div class="home-section-heading">
-      <div>
-        <p class="home-eyebrow">Notes from the workbench</p>
-        <h2 id="writing-title">Recent writing</h2>
-      </div>
-      <a class="home-section-link" href="{{ '/blog/' | relative_url }}">All writing <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <div class="home-writing-grid">
-      {% for post in site.posts limit: 3 %}
-        <article class="home-writing-card">
-          <p class="writing-date">{{ post.date | date: "%b %-d, %Y" }}</p>
-          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-          <p>{{ post.excerpt | markdownify | strip_html | strip_newlines | truncatewords: 22 }}</p>
-          <a class="writing-read-more" href="{{ post.url | relative_url }}">Read article <span aria-hidden="true">&rarr;</span></a>
-        </article>
-      {% endfor %}
+      <div class="home-bio">{{ content }}</div>
+      <nav class="home-links" aria-label="Profile links">
+        <a href="{{ '/publications/' | relative_url }}">Research</a>
+        <a href="{{ '/blog/' | relative_url }}">Writing</a>
+        <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+      </nav>
     </div>
   </section>
-
-  {% if page.selected_papers %}
-    <section class="home-section home-research" aria-labelledby="research-title">
-      <div class="home-section-heading">
-        <div>
-          <p class="home-eyebrow">Selected publications</p>
-          <h2 id="research-title">Research</h2>
-        </div>
-        <a class="home-section-link" href="{{ '/publications/' | relative_url }}">All research <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      {% include selected_papers.html %}
-    </section>
-  {% endif %}
-
-  {% if page.social %}
-    <section class="home-contact" aria-label="Contact and social links">
-      <div class="contact-icons">{% include social.html %}</div>
-      <p>{{ site.contact_note }}</p>
-    </section>
-  {% endif %}
 </main>
