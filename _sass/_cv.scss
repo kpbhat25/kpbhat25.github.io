@@ -190,6 +190,75 @@ ul.timeline li::before {
   top: -0.5rem;
 }
 
+span.badge-toc {
+  color: var(--global-text-color-light);
+  background-color: transparent;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-weight: 400 !important;
+}
+
+ul.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+ul.timeline li {
+  min-height: 0;
+  list-style: none;
+}
+
+ul.timeline li::before {
+  display: none;
+}
+
+.cv {
+  margin-top: 2rem;
+
+  .card {
+    padding: 1.5rem 0 !important;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--global-divider-color);
+    border-radius: 0;
+    box-shadow: none;
+
+    .card-title {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .list-group-item {
+      padding: 1rem 0;
+      background: transparent;
+      border-color: var(--global-divider-color);
+    }
+
+    .badge {
+      color: var(--global-text-color-light) !important;
+      background: transparent !important;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 999px;
+      font-weight: 400 !important;
+    }
+  }
+
+  h6.title {
+    font-size: 1rem;
+  }
+
+  p.location,
+  td.department,
+  td.institution {
+    color: var(--global-text-color-light);
+  }
+}
+
 /*ul.timeline::before {
      content: "●";
      font-size: 1em;

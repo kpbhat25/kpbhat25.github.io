@@ -1,14 +1,24 @@
 ---
 layout: page
-title: projects
+title: Projects
 permalink: /projects/
-description: A growing collection of your cool projects.
+description: Selected research and engineering work.
 nav: true
 nav_order: 2
-display_categories: [work, brain_lab,fun]
-horizontal: false
 ---
 
+<div class="project-list">
+  {% for repository in site.data.repositories.github_repos %}
+    {% assign repository_name = repository | split: "/" | last %}
+    <article class="project-row">
+      <span class="project-index">{{ forloop.index | prepend: "0" }}</span>
+      <h2>{{ repository_name }}</h2>
+      <a href="https://github.com/{{ repository }}" aria-label="View {{ repository_name }} on GitHub">View repository <span aria-hidden="true">↗</span></a>
+    </article>
+  {% endfor %}
+</div>
+
+{% if site.projects and site.projects.size > 0 %}
 <!-- pages/projects.md -->
 <div class="projects">
 {%- if site.enable_project_categories and page.display_categories %}
@@ -56,3 +66,4 @@ horizontal: false
   {%- endif -%}
 {%- endif -%}
 </div>
+{% endif %}

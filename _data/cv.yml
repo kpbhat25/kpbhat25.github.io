@@ -1,3 +1,29 @@
+- title: Experience
+  type: time_table
+  contents:
+    - title: Research Engineer
+      institution: Collins Aerospace
+      description:
+        - Applying generative AI and large language models to complex aerospace engineering challenges.
+
+- title: Education
+  type: time_table
+  contents:
+    - title: MS by Research, Electrical Engineering
+      institution: IIT Madras
+      description:
+        - Research in medical image registration, segmentation, and 3D brain imaging.
+    - title: B.E., Electrical & Electronics Engineering
+      institution: B.M.S. College of Engineering
+
+- title: Research
+  type: time_table
+  contents:
+    - title: DHARANI
+      institution: Sudha Gopalakrishnan Brain Centre, IIT Madras
+      description:
+        - Contributed to a high-resolution 3D atlas of the developing human brain.
+
 # - title: General Information
 #   type: map
 #   contents:

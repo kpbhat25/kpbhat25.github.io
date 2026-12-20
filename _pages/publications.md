@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /publications/
-title: research
-description: Research publications and selected work.
+title: Research
+description: Publications and selected work.
 nav: true
 nav_order: 1
 ---

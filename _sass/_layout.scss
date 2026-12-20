@@ -2,10 +2,45 @@
  * Content
  ******************************************************************************/
 
+:root {
+  --global-bg-color: #fbfaf7;
+  --global-code-bg-color: #f1efe9;
+  --global-text-color: #25241f;
+  --global-text-color-light: #716e66;
+  --global-theme-color: #805f20;
+  --global-hover-color: #5e471c;
+  --global-hover-text-color: #fff;
+  --global-footer-bg-color: #fbfaf7;
+  --global-footer-text-color: #716e66;
+  --global-footer-link-color: #25241f;
+  --global-distill-app-color: #716e66;
+  --global-divider-color: rgba(37, 36, 31, 0.12);
+  --global-card-bg-color: #fff;
+}
+
+html[data-theme='dark'] {
+  --global-bg-color: #191916;
+  --global-code-bg-color: #2c3237;
+  --global-text-color: #f0eee8;
+  --global-text-color-light: #aaa69b;
+  --global-theme-color: #d7b466;
+  --global-hover-color: #edcc7b;
+  --global-hover-text-color: #fff;
+  --global-footer-bg-color: #191916;
+  --global-footer-text-color: #aaa69b;
+  --global-footer-link-color: #f0eee8;
+  --global-distill-app-color: #aaa69b;
+  --global-divider-color: rgba(240, 238, 232, 0.14);
+  --global-card-bg-color: #22221d;
+}
+
 body {
   padding-bottom: 70px;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
 
   h1, h2, h3, h4, h5, h6 {
     scroll-margin-top: 66px;
@@ -201,5 +236,153 @@ body.sticky-bottom-footer {
     min-height: calc(100vh - 56px);
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
+  }
+}
+
+.post-header,
+.writing-page .writing-header {
+  margin: clamp(2.5rem, 6vw, 4rem) 0 2.5rem;
+}
+
+.post-header .post-title,
+.writing-header h1 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.post-header .post-description,
+.writing-header > p:last-child {
+  max-width: 42rem;
+  margin-bottom: 0;
+  color: var(--global-text-color-light);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.page-kicker {
+  margin: 0 0 0.7rem;
+  color: var(--global-text-color-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.writing-page .writing-header > p:last-child {
+  margin-bottom: 0;
+}
+
+.writing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-item {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 1.5rem;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.writing-date {
+  padding-top: 0.2rem;
+  color: var(--global-text-color-light);
+  font-size: 0.82rem;
+}
+
+.writing-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.45;
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-hover-color);
+    }
+  }
+}
+
+.blog-post-excerpt {
+  margin: 0;
+  color: var(--global-text-color-light);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.writing-item-link {
+  color: var(--global-text-color-light);
+  text-align: right;
+  text-decoration: none;
+}
+
+.project-list {
+  margin-top: 2rem;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--global-divider-color);
+
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-hover-color);
+    }
+  }
+}
+
+.project-index {
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  .writing-item {
+    grid-template-columns: 1fr 1.5rem;
+    gap: 0.4rem 1rem;
+  }
+
+  .writing-date,
+  .writing-item-content {
+    grid-column: 1;
+  }
+
+  .writing-item-link {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .project-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.4rem 0.8rem;
+
+    a {
+      grid-column: 2;
+    }
   }
 }

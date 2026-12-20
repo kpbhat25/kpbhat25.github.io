@@ -170,7 +170,9 @@ blockquote {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
+  opacity: 1;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
 }
 
 .navbar .dropdown-menu {
@@ -208,10 +210,15 @@ blockquote {
 
   .navbar-brand {
     color: var(--global-text-color);
+    font-size: 1rem;
+    letter-spacing: -0.02em;
   }
 
   .navbar-nav .nav-item .nav-link {
-    color: var(--global-text-color);
+    color: var(--global-text-color-light);
+    font-size: 0.88rem;
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
 
     &:hover {
       color: var(--global-hover-color);
@@ -220,7 +227,7 @@ blockquote {
 
   .navbar-nav .nav-item.active>.nav-link {
     background-color: inherit;
-    font-weight: bolder;
+    font-weight: 500;
     color: var(--global-theme-color);
 
     &:hover {
@@ -299,6 +306,11 @@ blockquote {
   }
 }
 
+#light-toggle .fa-moon,
+#light-toggle .fa-sun {
+  padding: 0;
+}
+
 // Social (bottom)
 
 .social {
@@ -350,9 +362,9 @@ footer.fixed-bottom {
 
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: 0.8rem;
 }
 
 // CV
@@ -1104,5 +1116,107 @@ nav[data-toggle="toc"] {
     font-size: 0.875rem;
     margin-bottom: 0;
     padding-top: 0.5rem;
+  }
+}
+
+.publications {
+  margin-top: 1.5rem;
+
+  h1 {
+    color: var(--global-text-color);
+    font-size: 1.5rem;
+    text-align: left;
+  }
+
+  h2.bibliography {
+    margin: 2rem 0 0;
+    padding: 1rem 0 0;
+    color: var(--global-text-color-light);
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  ol.bibliography li {
+    margin: 0;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+
+    .abbr {
+      height: auto;
+
+      abbr {
+        padding: 0.25rem 0.55rem;
+        color: var(--global-text-color-light);
+        background: transparent;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 999px;
+
+        a {
+          color: inherit;
+        }
+      }
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .author,
+    .periodical {
+      color: var(--global-text-color-light);
+      font-size: 0.88rem;
+    }
+
+    .links a.btn {
+      margin: 0.5rem 0.35rem 0 0;
+      padding: 0.2rem 0.55rem;
+      color: var(--global-text-color-light);
+      border-color: var(--global-divider-color);
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.projects {
+  .grid-sizer,
+  .grid-item {
+    width: calc(50% - 0.6rem);
+    margin-bottom: 1.2rem;
+  }
+
+  .card {
+    height: 100%;
+    background: var(--global-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.35rem;
+    box-shadow: none;
+  }
+
+  .card-body {
+    padding: 1.2rem;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    text-transform: none;
+  }
+
+  h2.category {
+    color: var(--global-text-color-light);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .projects .grid-sizer,
+  .projects .grid-item {
+    width: 100%;
   }
 }
